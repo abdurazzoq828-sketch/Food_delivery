@@ -1,0 +1,1659 @@
+body {
+  margin: 0;
+  background: #0f172a; 
+  color: white;
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* HEADER */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  background: rgba(30, 41, 59, 0.4);
+  backdrop-filter: blur(10px);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.header h1 {
+  font-size: 24px;
+  margin: 0;
+}
+
+.header nav a {
+  margin: 0 15px;
+  color: #94a3b8;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.header nav a:hover {
+  color: #ff6b6b;
+}
+
+/* AUTH BUTTONS */
+.auth button {
+  margin-left: 10px;
+  padding: 10px 20px;
+  border-radius: 12px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.auth button:first-child {
+  background: transparent;
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.auth button:first-child:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.auth button:last-child {
+  background: linear-gradient(135deg, #ff9233, #ff3e3e);
+  color: white;
+  box-shadow: 0 4px 15px rgba(255, 62, 62, 0.3);
+}
+
+.auth button:last-child:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 62, 62, 0.4);
+}
+
+/* SLIDER */
+.slider {
+  height: 450px;
+  margin: 30px 40px;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.slide {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 48px;
+  font-weight: 800;
+  position: relative;
+}
+
+.slide img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.3;
+  z-index: 0;
+}
+
+/* CONTROLS */
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin: 40px auto;
+  max-width: 600px;
+  padding: 0 20px;
+}
+
+.controls input {
+  flex: 1;
+  padding: 14px 20px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #1e293b;
+  color: white;
+  font-size: 16px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.controls input:focus {
+  border-color: #ff6b6b;
+}
+
+.controls button {
+  padding: 14px 28px;
+  border-radius: 14px;
+  border: none;
+  background: #ff6b6b;
+  color: white;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.controls button:hover {
+  background: #ff5252;
+}
+
+/* SORT BOX */
+.sort-box {
+  position: relative;
+}
+
+.sort-box button {
+  background: #334155;
+}
+
+.sort-box button:hover {
+  background: #475569;
+}
+
+.dropdown {
+  position: absolute;
+  top: 60px;
+  right: 0;
+  background: #1e293b;
+  border-radius: 14px;
+  min-width: 160px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+  z-index: 150;
+  overflow: hidden;
+}
+
+.dropdown.show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: all;
+}
+
+.dropdown p {
+  padding: 12px 20px;
+  margin: 0;
+  cursor: pointer;
+  font-size: 14px;
+  color: #cbd5e1;
+  transition: all 0.2s;
+}
+
+.dropdown p:hover {
+  background: #334155;
+  color: white;
+}
+
+/* CATEGORY */
+.category {
+  margin: 60px 0;
+  padding: 0 40px;
+}
+
+.category h2 {
+  font-size: 28px;
+  margin-bottom: 25px;
+  text-transform: capitalize;
+  border-left: 4px solid #ff6b6b;
+  padding-left: 15px;
+}
+
+/* GRID LAYOUT */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 35px;
+}
+
+/* CARD SYSTEM */
+.card {
+  position: relative;
+  background: #1e293b;
+  padding: 24px;
+  border-radius: 24px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 18px;
+}
+
+.card h3 {
+  margin: 15px 0 5px 0;
+  font-size: 20px;
+}
+
+.card h4 {
+  margin: 0 0 15px 0;
+  font-size: 22px;
+  color: #ff6b6b;
+}
+
+.card button {
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  border: none;
+  background: #334155;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.card button:hover {
+  background: #475569;
+}
+
+/* 🔥 YANGI PREMIYUM CARD MODAL OYNASI */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(15, 23, 42, 0.8);
+  backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-card {
+  background: #1e293b;
+  width: 90%;
+  max-width: 850px;
+  border-radius: 30px;
+  display: flex;
+  overflow: hidden;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.modal-left {
+  flex: 1;
+  background: #0f172a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-left img {
+  width: 100%;
+  max-height: 380px;
+  object-fit: cover;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+.modal-right {
+  flex: 1.2;
+  padding: 35px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  overflow-y: auto;
+  max-height: 85vh;
+}
+
+.modal-right .title {
+  font-size: 28px;
+  margin: 0;
+  color: #fff;
+}
+
+.modal-right .desc {
+  color: #94a3b8;
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Narx va Kontroller qatori */
+.price-quantity-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #0f172a;
+  padding: 12px 20px;
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,0.03);
+}
+
+.modal-right .price {
+  font-size: 24px;
+  color: #ff6b6b;
+  margin: 0;
+}
+
+/* Counter (+ / -) dizayni */
+.plus {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: #1e293b;
+  padding: 5px 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.plus button {
+  width: 35px;
+  height: 35px;
+  border-radius: 8px;
+  border: none;
+  background: #334155;
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.plus button:hover {
+  background: #ff6b6b;
+}
+
+.plus h2 {
+  font-size: 20px;
+  margin: 0;
+  min-width: 25px;
+  text-align: center;
+}
+
+/* Bo'lib to'lash qismi */
+.installment-section {
+  background: rgba(255, 255, 255, 0.02);
+  padding: 15px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.installment-section h4 {
+  margin: 0 0 10px 0;
+  color: #cbd5e1;
+}
+
+.plan-buttons {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.plan-buttons button {
+  flex: 1;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.1);
+  background: #0f172a;
+  color: #94a3b8;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.plan-buttons button:hover, 
+.plan-buttons button.active-plan {
+  background: linear-gradient(135deg, #b77032, #ff3e3e);
+  background-color: white;
+  color: white;
+  border-color: transparent;
+  box-shadow: 0 4px 12px rgba(255, 62, 62, 0.2);
+}
+
+.monthly {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 15px;
+}
+
+.monthly-price {
+  color: #10b981;
+  font-size: 18px;
+}
+
+/* Kartalar ro'yxati */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin: 10px 0;
+}
+
+.cards img {
+  width: 100%;
+  height: 50px;
+  object-fit: contain;
+  background: #fff;
+  padding: 5px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: 2px solid transparent;
+}
+
+.cards img:hover,
+.cards img.active-card {
+  border-color: #ff6b6b;
+  transform: scale(1.04);
+}
+
+/* To'lov inputlari */
+.cash {
+  background: #0f172a;
+  padding: 20px;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cash input {
+  width: 100%;
+  padding: 12px;
+  background: #1e293b;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 10px;
+  color: white;
+  box-sizing: border-box;
+}
+
+.pay-btn {
+  background: #10b981 !important;
+  color: white !important;
+  font-weight: bold;
+  padding: 12px !important;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+}
+
+.pay-btn:hover {
+  background: #059669 !important;
+}
+
+.close-btn {
+  background: #334155;
+  color: white;
+  padding: 12px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+.close-btn:hover {
+  background: #475569;
+}
+
+/* USER DROPDOWN MODAL */
+.user-name {
+  cursor: pointer;
+  font-size: 18px;
+  color: #ff6b6b;
+}
+
+.dropdown-modal {
+  position: absolute;
+  top: 75px;
+  right: 120px;
+  width: 250px;
+  background: #1e293b;
+  border-radius: 14px;
+  padding: 10px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+  z-index: 1000;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.modal-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  color: #cbd5e1;
+  font-size: 14px;
+}
+
+.modal-item:last-child {
+  border-bottom: none;
+}
+
+.modal-item svg {
+  color: #ff6b6b;
+}
+
+/* AVATARS MODAL */
+.boxmodal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.75);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.avatars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.avatars {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: 0.2s;
+  object-fit: cover;
+}
+
+.avatars:hover {
+  border-color: #ff6b6b;
+  transform: scale(1.05);
+}
+
+/* FOOTER */
+.footer {
+  margin-top: 100px;
+  padding: 60px 40px;
+  text-align: center;
+  background: #0b111e;
+  border-top: 1px solid rgba(255,255,255,0.02);
+}
+
+.footer h2 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.socials {
+  font-size: 24px;
+  margin-top: 25px;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.socials a {
+  color: #64748b;
+  transition: color 0.2s, transform 0.2s;
+}
+
+.socials a:hover {
+  color: #ff6b6b;
+  transform: translateY(-3px);
+}
+
+/* 🔥 SILLIQ PRO ANIMATSIYALAR */
+.animate-scale {
+  animation: scaleIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.animate-fade {
+  animation: fadeIn 0.2s ease-out forwards;
+}
+
+.animate-slide {
+  animation: slideDown 0.25s ease-out forwards;
+}
+
+@keyframes scaleIn {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.text-center {
+  text-align: center;
+}
+/* ... sizning butun eski App.css kodingiz o'zgarishsiz, oxiriga shu qo'shildi: */
+
+.stock-info {
+  margin: 0 0 12px 0;
+  font-size: 13px;
+  color: #94a3b8;
+  background: rgba(255, 255, 255, 0.04);
+  padding: 6px 10px;
+  border-radius: 8px;
+  display: inline-block;
+}
+
+.stock-info.out {
+  color: #ff6b6b;
+  background: rgba(255, 107, 107, 0.12);
+}
+
+.modal-stock {
+  display: inline-block;
+  margin: 0;
+}
+
+
+html{
+  scroll-behavior: smooth;
+}
+.basket{
+  width: 40px;
+  height: 40px;
+ color: orange;
+}
+
+
+
+
+
+/* Food Website - Auth Pages Styling */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Background container with a subtle food-vibe overlay or warm gradient */
+.signup-container, .signin-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #ff9f43 0%, #ff5252 100%);
+  padding: 20px;
+}
+
+/* Elegant Form Card */
+.signup-card, .signin-card {
+  background: #ffffff;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+}
+
+/* Brand/Heading Style */
+.signup-card h2, .signin-card h2 {
+  color: #2d3436;
+  font-size: 2rem;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+/* Add a delicious subtitle vibe via CSS */
+.signup-card h2::after, .signin-card h2::after {
+  content: " 🍔"; /* Small food icon placeholder */
+  font-size: 1.6rem;
+}
+
+.signup-card::before, .signin-card::before {
+  content: "Welcome to Foodies!";
+  display: block;
+  font-size: 0.9rem;
+  color: #ff6b6b;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 5px;
+}
+
+/* Form layouts */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 25px;
+}
+
+/* Inputs styling */
+form input {
+  width: 100%;
+  padding: 14px 18px;
+  border: 2px solid #f1f2f6;
+  background-color: #f8f9fa;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  color: #2d3436;
+  transition: all 0.3s ease;
+  outline: none;
+}
+
+/* Focus effects */
+form input:focus {
+  border-color: #ff6b6b;
+  background-color: #ffffff;
+  box-shadow: 0 0 0 4px rgba(255, 107, 107, 0.15);
+}
+
+/* Placeholder styling */
+form input::placeholder {
+  color: #a4b0be;
+}
+
+/* Main action button */
+form button[type="submit"] {
+  background: linear-gradient(90deg, #ff6b6b, #ff8e53);
+  color: white;
+  border: none;
+  padding: 14px;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  margin-top: 10px;
+  box-shadow: 0 5px 15px rgba(255, 107, 107, 0.3);
+}
+
+form button[type="submit"]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(255, 107, 107, 0.4);
+}
+
+form button[type="submit"]:active {
+  transform: translateY(0);
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+  .signup-card, .signin-card {
+    padding: 30px 20px;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+/* ===== SKELETON LOADING ===== */
+.skeleton {
+  background: linear-gradient(90deg, #e0e0e0 25%, #f0f0f0 50%, #e0e0e0 75%);
+  background-size: 200% 100%;
+  animation: skeleton-shine 1.4s infinite;
+  border-radius: 8px;
+}
+
+@keyframes skeleton-shine {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.skeleton-slider {
+  width: 100%;
+  height: 300px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.skeleton-card {
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+  gap: 8px;
+}
+
+.skeleton-img {
+  width: 100%;
+  height: 150px;
+}
+
+.skeleton-text {
+  height: 16px;
+  width: 100%;
+}
+
+.skeleton-text.short { width: 70%; }
+.skeleton-text.tiny { width: 40%; height: 12px; }
+.skeleton-text.medium { width: 200px; height: 22px; }
+
+.skeleton-btn {
+  height: 36px;
+  width: 90px;
+  border-radius: 6px;
+}
+
+.skeleton-icon {
+  height: 35px;
+  width: 35px;
+  border-radius: 50%;
+}
+.love{
+  font-size: 20px;
+  color: red;
+  position: relative;
+ left: 180px;
+ bottom: 190px;
+ transform: scale(0.4s);
+ transition: 0.4s linear;
+ 
+}
+
+
+
+
+
+
+
+
+/* ===== HEART LIKE ANIMATSIYASI ===== */
+.heart-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.love {
+  cursor: pointer;
+  font-size: 22px;
+  color:red;
+  transition: transform 0.15s ease, color 0.2s ease;
+  position: relative;
+  z-index: 2;
+}
+
+.love:hover {
+  transform: scale(1.15);
+}
+
+.love:active {
+  transform: scale(0.85);
+}
+
+.love.liked {
+  color: #ff3b5c;
+  animation: heartPop 0.5s cubic-bezier(0.17, 0.89, 0.32, 1.49);
+}
+
+@keyframes heartPop {
+  0%   { transform: scale(0.6); }
+  40%  { transform: scale(1.4); }
+  60%  { transform: scale(0.9); }
+  100% { transform: scale(1); }
+}
+
+/* Zarrachalar (particles) sochilishi */
+.heart-burst {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.particle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-size: 10px;
+  color: #ff3b5c;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  animation: particleFly 0.6s ease-out forwards;
+  animation-delay: calc(var(--i) * 0.02s);
+}
+
+.particle:nth-child(1) { --angle: 0deg; }
+.particle:nth-child(2) { --angle: 60deg; }
+.particle:nth-child(3) { --angle: 120deg; }
+.particle:nth-child(4) { --angle: 180deg; }
+.particle:nth-child(5) { --angle: 240deg; }
+.particle:nth-child(6) { --angle: 300deg; }
+
+@keyframes particleFly {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(var(--angle)) translateX(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(var(--angle)) translateX(28px) scale(0.3);
+  }
+}
+
+.buy-btn {
+  background: #334155;
+  color: white;
+  padding: 12px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  margin-top: 10px;
+    background: linear-gradient(135deg, #b77032, #ff3e3e);
+}
+
+.buy-btn:hover {
+  background: #475569;
+}
+.bell-div {
+  position: relative;
+  margin-left: 20px;
+}
+.bell {
+  width: 40px;
+  height: 40px;
+}
+
+
+
+
+
+
+/* ===== BILDIRIShNOMA (BELL & NOTIFICATIONS) DIZAYNI ===== */
+
+.bell-div {
+  position: relative;
+  margin-left: 20px;
+  cursor: pointer;
+  display: inline-block;
+}
+
+.bell {
+  width: 40px;
+  height: 40px;
+  color: #94a3b8;
+  transition: color 0.3s ease, transform 0.2s ease;
+}
+
+.bell-div:hover .bell {
+  color: #ff6b6b;
+  animation: bellRing 0.6s ease-in-out;
+}
+
+/* Bildirishnomalar sonini ko'rsatuvchi qizil doiracha (Badge) */
+.bell-badge {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  background: #ff3e3e;
+  color: white;
+  font-size: 11px;
+  font-weight: bold;
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #0f172a; /* fon rangi bilan moslashadi */
+  box-shadow: 0 0 10px rgba(255, 62, 62, 0.5);
+  animation: badgePop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Qo'ng'iroqcha dropdown oynasi */
+.bell-dropdown {
+  position: absolute;
+  top: 55px;
+  right: 0;
+  width: 320px;
+  background: #1e293b;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  overflow: hidden;
+  display: none; /* JS orqali .show-bell klassi qo'shilganda ochiladi */
+}
+
+.bell-dropdown.show-bell {
+  display: block;
+  animation: slideDown 0.25s ease-out forwards;
+}
+
+.bell-header {
+  padding: 15px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.bell-header h4 {
+  margin: 0;
+  font-size: 16px;
+  color: #fff;
+}
+
+.bell-header span {
+  font-size: 12px;
+  color: #ff6b6b;
+  cursor: pointer;
+}
+
+.bell-body {
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+/* Har bir bildirishnoma elementi */
+.bell-item {
+  padding: 12px 15px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  display: flex;
+  gap: 12px;
+  transition: background 0.2s ease;
+}
+
+.bell-item:last-child {
+  border-bottom: none;
+}
+
+.bell-item:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.bell-item .icon {
+  font-size: 20px;
+}
+
+.bell-item .content {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.bell-item .text {
+  font-size: 13px;
+  color: #cbd5e1;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.bell-item .time {
+  font-size: 11px;
+  color: #64748b;
+}
+
+/* No notifications holati */
+.bell-empty {
+  padding: 30px;
+  text-align: center;
+  color: #64748b;
+  font-size: 14px;
+}
+
+/* ===== ANIMATSIYALAR ===== */
+
+/* Qo'ng'iroq jiringlash (tebranish) effekti */
+@keyframes bellRing {
+  0% { transform: rotate(0); }
+  15% { transform: rotate(15deg); }
+  30% { transform: rotate(-15deg); }
+  45% { transform: rotate(10deg); }
+  60% { transform: rotate(-10deg); }
+  75% { transform: rotate(5deg); }
+  85% { transform: rotate(-5deg); }
+  100% { transform: rotate(0); }
+}
+
+/* Badge chiqish animatsiyasi */
+@keyframes badgePop {
+  0% { transform: scale(0); }
+  100% { transform: scale(1); }
+}
+
+
+
+
+
+
+
+
+/* TOVARLAR SETKASI */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  padding: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* PREMIUM KARTA */
+.pro-card {
+  background: rgba(30, 41, 59, 0.7); /* Slate 800 shaffof */
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+}
+
+.pro-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 25px rgba(99, 102, 241, 0.25);
+  border-color: rgba(99, 102, 241, 0.4); /* Neon Indigo border */
+}
+
+/* RASM VA BADGE */
+.card-image-wrapper {
+  position: relative;
+  height: 220px;
+  width: 100%;
+  overflow: hidden;
+}
+
+.card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.pro-card:hover .card-image {
+  transform: scale(1.08);
+}
+
+.badge-trending {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: linear-gradient(135deg, #ef4444, #f97316);
+  color: white;
+  padding: 6px 14px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 4px 10px rgba(239, 68, 68, 0.4);
+}
+
+/* KARTA ICHIDAGI MA'LUMOTLAR */
+.card-content {
+  padding: 24px;
+}
+
+.product-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 15px 0;
+  color: #f8fafc;
+  line-height: 1.4;
+}
+
+/* REYTING STRUKTURASI */
+.rating-container {
+  background: rgba(15, 23, 42, 0.6);
+  border-radius: 14px;
+  padding: 15px;
+  margin-bottom: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.stars-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+
+.star-active {
+  color: #fbbf24; /* Oltin sariq */
+  font-size: 18px;
+  filter: drop-shadow(0 0 5px rgba(251, 191, 36, 0.6));
+}
+
+.star-inactive {
+  color: #334155; /* Slate 700 */
+  font-size: 18px;
+}
+
+.rating-text {
+  font-size: 13px;
+  color: #94a3b8;
+  margin-left: 10px;
+  font-weight: 500;
+}
+
+/* PROGRESS BAR VA SOTUVLAR */
+.sales-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sales-total {
+  font-size: 12px;
+  color: #cbd5e1;
+}
+
+.sales-total strong {
+  color: #38bdf8; /* Och ko'k neon */
+}
+
+.progress-track {
+  width: 100%;
+  height: 6px;
+  background: #1e293b;
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: help;
+}
+
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #38bdf8, #6366f1);
+  border-radius: 10px;
+  transition: width 0.4s ease-in-out;
+}
+
+.next-level-tip {
+  font-size: 10px;
+  color: #64748b;
+  text-align: right;
+  font-style: italic;
+}
+
+/* KARTA ASOSIY QISMI (NARX VA TUGMA) */
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 15px;
+}
+
+.product-price {
+  font-size: 22px;
+  font-weight: 700;
+  color: #38bdf8;
+}
+
+.btn-buy {
+  background: linear-gradient(135deg, #6366f1, #4f46e5);
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+}
+
+.btn-buy:hover {
+  background: linear-gradient(135deg, #4f46e5, #4338ca);
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5);
+}
+
+.btn-buy:active {
+  transform: scale(0.95);
+}
+.rating-container{
+  width: 400px;
+}
+.avatar-button {
+  background: #334155;
+  color: white;
+  padding: 10px 18px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  
+} 
+.avatar-button {
+  background: #0f172a; /* To'q fon */
+  color: #f8a538; /* Havorang matn */
+  padding: 10px 18px;
+  border-radius: 12px;
+  border: 1px solid#c79902;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.avatar-button:hover {
+  background: #c79902;
+  color: white;
+  box-shadow: 0 0 15px #c78c02; /* Neon chaqnash */
+  transform: translateY(-2px);
+}
+
+.avatar-button:active {
+  transform: translateY(0);
+  box-shadow: 0 0 5px #c78902;
+}
+
+
+/* ================================================
+   🔥 YANGI: BUY TUGMASI ICHIDAGI DELIVERY CAR
+   Bosilishidan oldin yashirin, bosilganda chapdan
+   o'ngga o'tib ketadi
+   ================================================ */
+.buy-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.buy-btn-text {
+  position: relative;
+  z-index: 2;
+}
+
+.buy-btn-loading {
+  cursor: not-allowed;
+  opacity: 0.9;
+}
+
+.buy-btn-car {
+  position: absolute;
+  top: 50%;
+  left: -45px;
+  width: 34px;
+  height: auto;
+  transform: translateY(-50%);
+  opacity: 0;
+  z-index: 3;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.5));
+  animation: carDriveAcross 0.9s ease-in-out forwards;
+}
+
+@keyframes carDriveAcross {
+  0% {
+    left: -45px;
+    opacity: 0;
+    transform: translateY(-50%) scale(0.8);
+  }
+  10% {
+    opacity: 1;
+    transform: translateY(-50%) scale(1);
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    left: 105%;
+    opacity: 0;
+    transform: translateY(-50%) scale(0.8);
+  }
+}
+
+/* ================================================
+   🔥 YANGI: FOOTER TEPASIDAGI DELIVERY BANNERI
+   Mashina doim biqinib turadi, yo'l chizig'i
+   harakatlanadi — pro dark/orange uslub
+   ================================================ */
+.delivery-banner {
+  margin: 80px 40px 0;
+  padding: 45px 55px;
+  border-radius: 30px;
+  background: linear-gradient(135deg, rgba(255, 146, 51, 0.14), rgba(255, 62, 62, 0.08));
+  border: 1px solid rgba(255, 107, 107, 0.22);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+}
+
+.delivery-banner::before {
+  content: "";
+  position: absolute;
+  top: -60%;
+  right: -10%;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(255, 107, 107, 0.18), transparent 70%);
+  z-index: 0;
+}
+
+.delivery-banner-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 2;
+}
+
+.delivery-text h2 {
+  font-size: 26px;
+  margin: 0 0 10px 0;
+  background: linear-gradient(135deg, #ff9233, #ff3e3e);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.delivery-text p {
+  color: #94a3b8;
+  font-size: 15px;
+  margin: 0;
+  max-width: 420px;
+  line-height: 1.5;
+}
+
+.delivery-car-wrapper {
+  position: relative;
+  width: 220px;
+  height: 100px;
+  flex-shrink: 0;
+}
+
+.delivery-car-img {
+  width: 150px;
+  position: absolute;
+  bottom: 20px;
+  left: 30px;
+  animation: carBounce 1.6s ease-in-out infinite;
+  filter: drop-shadow(0 12px 15px rgba(255, 62, 62, 0.35));
+}
+
+.delivery-road {
+  position: absolute;
+  bottom: 12px;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  border-radius: 4px;
+  background: repeating-linear-gradient(
+    90deg,
+    #ff6b6b 0px,
+    #ff6b6b 20px,
+    transparent 20px,
+    transparent 35px
+  );
+  background-size: 200% 100%;
+  animation: roadMove 0.8s linear infinite;
+  opacity: 0.6;
+}
+
+@keyframes carBounce {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(-1.5deg); }
+}
+
+@keyframes roadMove {
+  0% { background-position-x: 0; }
+  100% { background-position-x: -35px; }
+}
+
+@media (max-width: 600px) {
+  .delivery-banner {
+    margin: 60px 15px 0;
+    padding: 30px 20px;
+  }
+  .delivery-banner-content {
+    justify-content: center;
+    text-align: center;
+  }
+}
+.buy-btn {
+  background: #334155;
+  color: white;
+  padding: 12px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  margin-top: 10px;
+  background: linear-gradient(135deg, #b77032, #ff3e3e);
+  min-height: 46px;          /* 🔥 shu qator kalit */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.buy-btn:hover {
+  background: #475569;
+}
+
+.buy-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.9;
+}
+/* ===== BUY TUGMASI ICHIDAGI DELIVERY ANIMATSIYASI ===== */
+.buy-btn {
+  background: #334155;
+  color: white;
+  padding: 12px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  margin-top: 10px;
+  background: linear-gradient(135deg, #b77032, #ff3e3e);
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.buy-btn:hover {
+  background: #475569;
+}
+
+.buy-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.9;
+}
+
+.buy-delivery-track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.buy-delivery-truck {
+  position: absolute;
+  top: 50%;
+  left: -15%;
+  font-size: 20px;
+  color: white;
+  transform: translateY(-50%);
+  animation: truckDrive 2.4s linear forwards; /* 🔥 sekinlashtirildi (0.9s -> 2.4s) */
+}
+
+@keyframes truckDrive {
+  0% {
+    left: -15%;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    left: 105%;
+    opacity: 0;
+  }
+}
+
+/* ===== FOOTER TEPASIDAGI DELIVERY BANNER ===== */
+.delivery-banner {
+  margin: 60px 40px 0 40px;
+  padding: 25px 30px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, rgba(255, 146, 51, 0.12), rgba(255, 62, 62, 0.12));
+  border: 1px solid rgba(255, 107, 107, 0.2);
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  overflow: hidden;
+  position: relative;
+}
+
+.delivery-banner-text h3 {
+  margin: 0 0 6px 0;
+  font-size: 20px;
+  color: #f8fafc;
+}
+
+.delivery-banner-text p {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+.delivery-banner-car {
+  font-size: 42px;
+  color: #ff6b6b;
+  margin-left: auto;
+  animation: deliveryBounce 1.8s ease-in-out infinite;
+  filter: drop-shadow(0 6px 10px rgba(255, 107, 107, 0.35));
+}
+
+@keyframes deliveryBounce {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-6px) rotate(-2deg); }
+  50% { transform: translateY(0) rotate(0deg); }
+  75% { transform: translateY(-3px) rotate(2deg); }
+}
